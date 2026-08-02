@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "pnpm test:renderer && pnpm test:integration",
+    "test:visual": "pnpm test:renderer && pnpm test:integration",
     "test:renderer": "playwright test -c playwright.renderer.config.ts",
     "test:integration": "playwright test -c playwright.integration.config.ts",
     "test:e2e": "playwright test -c playwright.e2e.config.ts"

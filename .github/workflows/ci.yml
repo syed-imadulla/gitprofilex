@@ -25,10 +25,13 @@ jobs:
         run: pnpm lint
       - name: Build
         run: pnpm build
-      - name: Test
-        run: pnpm test
-      
+      - name: Install CJK Fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
       - name: Install Playwright Browsers
         run: pnpm --filter e2e exec playwright install --with-deps chromium
-      - name: Run Visual Tests
-        run: pnpm --filter e2e exec playwright test
+      - name: Unit Tests
+        run: pnpm test
+      - name: Visual Tests
+        run: pnpm --filter e2e run test:visual
+      - name: Run E2E Tests
+        run: pnpm --filter e2e run test:e2e
