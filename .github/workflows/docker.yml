@@ -28,7 +28,7 @@ jobs:
 
       - name: Extract metadata (tags, labels) for API
         id: meta-api
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ github.repository }}-api
 
@@ -43,7 +43,7 @@ jobs:
 
       - name: Extract metadata (tags, labels) for Playground
         id: meta-playground
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ github.repository }}-playground
 
