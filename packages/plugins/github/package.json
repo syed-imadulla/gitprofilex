@@ -14,7 +14,7 @@
     "@gitprofilex/github-sdk": "workspace:*",
     "@gitprofilex/shared": "workspace:*",
     "tsyringe": "^4.8.0",
-    "zod": "^3.22.4"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "reflect-metadata": "^0.2.2",
