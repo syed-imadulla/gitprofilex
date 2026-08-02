@@ -16,7 +16,7 @@
     "@typescript-eslint/parser": "^7.0.0",
     "eslint": "^8.57.1",
     "husky": "^9.0.0",
-    "lint-staged": "^15.0.0",
+    "lint-staged": "^17.2.0",
     "prettier": "^3.0.0",
     "turbo": "^1.13.0",
     "typescript": "^5.4.0",
