@@ -257,6 +257,25 @@ importers:
         specifier: ^1.4.0
         version: 1.6.1(@types/node@20.19.43)(jsdom@30.0.1(@noble/hashes@1.8.0))(lightningcss@1.33.0)(supports-color@7.2.0)
 
+  packages/contracts:
+    dependencies:
+      '@gitprofilex/core':
+        specifier: workspace:*
+        version: link:../core
+      '@gitprofilex/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@gitprofilex/theme-engine':
+        specifier: workspace:*
+        version: link:../theme-engine
+    devDependencies:
+      typescript:
+        specifier: ^5.4.0
+        version: 5.9.3
+      vitest:
+        specifier: ^1.4.0
+        version: 1.6.1(@types/node@20.19.43)(jsdom@30.0.1(@noble/hashes@1.8.0))(lightningcss@1.33.0)(supports-color@7.2.0)
+
   packages/core:
     devDependencies:
       typescript:
@@ -291,6 +310,9 @@ importers:
         specifier: ^4.8.0
         version: 4.10.0
     devDependencies:
+      '@gitprofilex/contracts':
+        specifier: workspace:*
+        version: link:../contracts
       typescript:
         specifier: ^5.4.0
         version: 5.9.3

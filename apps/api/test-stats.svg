@@ -1,0 +1,18 @@
+<svg viewBox="0 0 495 195" xmlns="http://www.w3.org/2000/svg" width="495" height="195"><style>
+  .card-bg { fill: var(--bg-color, #151515); rx: 4.5px; }
+  .card-title { fill: var(--title-color, #2f80ed); font-weight: 600; font-size: 18px; }
+  .stat-label { fill: var(--text-color, #fff); font-size: 14px; font-weight: 400; }
+  .stat-value { fill: var(--text-color, #fff); font-size: 14px; font-weight: 700; }
+  .stat-icon { fill: var(--icon-color, #4c71f2); }
+  .rank-circle { fill: none; stroke: var(--icon-color, #4c71f2); stroke-width: 6; }
+  .rank-text { fill: var(--title-color, #2f80ed); font-size: 24px; font-weight: 700; text-anchor: middle; alignment-baseline: central; }
+  .divider { stroke: var(--border-color, #e4e2e2); stroke-width: 1; }
+
+    :root {
+      --bg-color: #151515;
+      --title-color: #2f80ed;
+      --text-color: #ffffff;
+      --icon-color: #4c71f2;
+      --border-color: #e4e2e2;
+    }
+  </style><rect class="card-bg" stroke="none" width="495" height="195" /><text class="card-title" x="25" y="35">Linus Torvalds&#039;s GitHub Stats</text><line class="divider" x1="25" x2="470" y1="55" y2="55" /><g transform="translate(25, 75)"><g class="stat-grid"><g transform="translate(0, 0)"><g class="stat-item"><text class="stat-label" x="0" y="12.5">Total Stars</text><text class="stat-value" x="125" y="12.5">0</text></g></g><g transform="translate(0, 25)"><g class="stat-item"><text class="stat-label" x="0" y="12.5">Total Commits</text><text class="stat-value" x="125" y="12.5">0</text></g></g><g transform="translate(0, 50)"><g class="stat-item"><text class="stat-label" x="0" y="12.5">Total PRs</text><text class="stat-value" x="125" y="12.5">0</text></g></g><g transform="translate(0, 75)"><g class="stat-item"><text class="stat-label" x="0" y="12.5">Total Issues</text><text class="stat-value" x="125" y="12.5">0</text></g></g><g transform="translate(0, 100)"><g class="stat-item"><text class="stat-label" x="0" y="12.5">Contributed to</text><text class="stat-value" x="125" y="12.5">0</text></g></g></g></g></svg>

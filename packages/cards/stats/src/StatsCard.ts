@@ -42,8 +42,8 @@ export class StatsCard {
         stroke: this.layout.showBorder ? 'var(--border-color)' : 'none'
       }),
       new Title(`${this.data.name}'s GitHub Stats`),
-      new Divider(),
-      new StatGrid(items)
+      new ElementNode('line', { class: 'divider', x1: 25, x2: this.layout.width - 25, y1: 55, y2: 55 }),
+      new ElementNode('g', { transform: 'translate(25, 75)' }, [new StatGrid(items)])
     ];
 
     if (this.options.showRank) {

@@ -2,6 +2,9 @@
   "name": "@gitprofilex/api",
   "version": "1.0.0",
   "private": true,
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "ts-node src/server.ts",
     "build": "tsc",

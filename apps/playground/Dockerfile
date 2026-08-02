@@ -8,9 +8,8 @@ WORKDIR /app
 COPY . .
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 RUN pnpm build
-RUN pnpm deploy --filter=playground --prod /prod/playground
 
 FROM nginx:alpine AS runner
-COPY --from=builder /prod/playground/dist /usr/share/nginx/html
+COPY --from=builder /app/apps/playground/dist /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

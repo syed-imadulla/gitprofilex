@@ -30,10 +30,14 @@ export class ElementNode extends VirtualNode implements Paintable {
        return new SvgNode('g');
     });
     
-    // Merge explicit coordinates into attributes
+    // Merge explicit coordinates into attributes, but only for certain elements
     const attrs = { ...this.props };
-    if (layout.x !== undefined && attrs.x === undefined) attrs.x = layout.x;
-    if (layout.y !== undefined && attrs.y === undefined) attrs.y = layout.y;
+    const elementsSupportingXY = ['rect', 'text', 'svg', 'image', 'foreignObject'];
+    
+    if (elementsSupportingXY.includes(this.tag)) {
+      if (layout.x !== undefined && attrs.x === undefined && layout.x !== 0) attrs.x = layout.x;
+      if (layout.y !== undefined && attrs.y === undefined && layout.y !== 0) attrs.y = layout.y;
+    }
 
     // Filter out internal props
     delete attrs.width;
@@ -41,6 +45,10 @@ export class ElementNode extends VirtualNode implements Paintable {
     if (this.props.width !== undefined) attrs.width = this.props.width;
     if (this.props.height !== undefined) attrs.height = this.props.height;
 
-    return new SvgNode(this.tag, attrs, svgChildren, attrs.content);
+    // Extract content from attributes so it isn't rendered as an HTML attribute
+    const content = attrs.content;
+    delete attrs.content;
+
+    return new SvgNode(this.tag, attrs, svgChildren, content);
   }
 }
