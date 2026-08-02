@@ -1,0 +1,21 @@
+{
+  "name": "@gitprofilex/github-sdk",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint src/**/*.ts",
+    "test": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "benchmark": "vitest bench tests/benchmark"
+  },
+  "dependencies": {
+    "tsyringe": "^4.8.0",
+    "@gitprofilex/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0"
+  }
+}

@@ -1,0 +1,10 @@
+query GetUser($login: String!) {
+  user(login: $login) {
+    login
+    name
+    avatarUrl
+    repositories {
+      totalCount
+    }
+  }
+}

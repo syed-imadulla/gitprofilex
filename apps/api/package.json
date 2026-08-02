@@ -1,0 +1,31 @@
+{
+  "name": "@gitprofilex/api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "ts-node src/server.ts",
+    "lint": "eslint src/**/*.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "tsyringe": "^4.8.0",
+    "reflect-metadata": "^0.2.0",
+    "pino": "^8.19.0",
+    "pino-pretty": "^11.0.0",
+    "zod": "^3.22.0",
+    "@gitprofilex/shared": "workspace:*",
+    "@gitprofilex/core": "workspace:*",
+    "@gitprofilex/svg-engine": "workspace:*",
+    "@gitprofilex/theme-engine": "workspace:*",
+    "@gitprofilex/plugin-github": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0",
+    "ts-node": "^10.9.2"
+  }
+}
