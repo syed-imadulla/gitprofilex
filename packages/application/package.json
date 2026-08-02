@@ -1,0 +1,23 @@
+{
+  "name": "@gitprofilex/application",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint src/**/*.ts",
+    "test": "vitest run tests/unit"
+  },
+  "dependencies": {
+    "tsyringe": "^4.8.0",
+    "@gitprofilex/shared": "workspace:*",
+    "@gitprofilex/plugin-github": "workspace:*",
+    "@gitprofilex/card-stats": "workspace:*",
+    "@gitprofilex/svg-engine": "workspace:*",
+    "@gitprofilex/theme-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0"
+  }
+}

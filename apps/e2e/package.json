@@ -1,0 +1,23 @@
+{
+  "name": "e2e",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "pnpm test:renderer && pnpm test:integration",
+    "test:renderer": "playwright test -c playwright.renderer.config.ts",
+    "test:integration": "playwright test -c playwright.integration.config.ts",
+    "test:e2e": "playwright test -c playwright.e2e.config.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@gitprofilex/card-stats": "workspace:*",
+    "@gitprofilex/svg-engine": "workspace:*",
+    "@gitprofilex/theme-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
+  }
+}

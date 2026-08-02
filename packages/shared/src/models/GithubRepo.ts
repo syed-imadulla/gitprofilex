@@ -1,3 +1,5 @@
 export interface GithubRepo {
-  // TODO: Add properties (e.g., name, stargazers, forks)
+  name: string;
+  stargazersCount?: number;
+  forksCount?: number;
 }

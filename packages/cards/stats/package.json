@@ -1,0 +1,21 @@
+{
+  "name": "@gitprofilex/card-stats",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint src/**/*.ts",
+    "test": "vitest run tests/unit",
+    "benchmark": "vitest bench tests/benchmark"
+  },
+  "dependencies": {
+    "@gitprofilex/shared": "workspace:*",
+    "@gitprofilex/svg-engine": "workspace:*",
+    "@gitprofilex/design-system": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0"
+  }
+}

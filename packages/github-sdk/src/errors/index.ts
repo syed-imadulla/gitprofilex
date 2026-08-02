@@ -32,3 +32,10 @@ export class CircuitBreakerOpenError extends GithubSdkError {
     this.name = 'CircuitBreakerOpenError';
   }
 }
+
+export class TimeoutError extends GithubSdkError {
+  constructor(message = 'Request timed out') {
+    super(message);
+    this.name = 'TimeoutError';
+  }
+}

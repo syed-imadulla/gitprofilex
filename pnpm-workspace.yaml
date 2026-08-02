@@ -1,4 +1,8 @@
 packages:
   - 'packages/*'
   - 'packages/plugins/*'
+  - 'packages/cards/*'
   - 'apps/*'
+  - 'tests/*'
+allowBuilds:
+  esbuild: true

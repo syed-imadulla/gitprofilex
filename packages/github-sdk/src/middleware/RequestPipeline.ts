@@ -5,6 +5,9 @@ export interface Middleware {
   handle(context: RequestContext, next: NextFunction): Promise<Response>;
 }
 
+import { injectable } from 'tsyringe';
+
+@injectable()
 export class RequestPipeline {
   private middlewares: Middleware[] = [];
 

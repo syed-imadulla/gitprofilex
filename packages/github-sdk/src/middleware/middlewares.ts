@@ -1,7 +1,7 @@
 import { Middleware, NextFunction } from './RequestPipeline';
 import { RequestContext } from '../context/RequestContext';
 import { TokenPool } from '../tokens/TokenPool';
-import { RateLimitError, CircuitBreakerOpenError, UpstreamError } from '../errors';
+import { RateLimitError, CircuitBreakerOpenError, UpstreamError, TimeoutError } from '../errors';
 
 export class AuthenticationMiddleware implements Middleware {
   constructor(private tokenPool: TokenPool) {}
@@ -60,5 +60,20 @@ export class CircuitBreakerMiddleware implements Middleware {
       if (this.failures >= 5) this.state = 'OPEN';
       throw e;
     }
+  }
+}
+
+export class TimeoutMiddleware implements Middleware {
+  constructor(private timeoutMs: number = 15000) {}
+  
+  async handle(ctx: RequestContext, next: NextFunction): Promise<Response> {
+    const timeoutPromise = new Promise<never>((_, reject) => {
+      setTimeout(() => reject(new TimeoutError(`Pipeline timed out after ${this.timeoutMs}ms`)), this.timeoutMs);
+    });
+    
+    return Promise.race([
+      next(ctx),
+      timeoutPromise
+    ]);
   }
 }

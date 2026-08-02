@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: #e5e7eb;
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+html.dark {
+  color-scheme: dark;
+}

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { GithubUser } from '@gitprofilex/shared';
 
 export class UserMapper {

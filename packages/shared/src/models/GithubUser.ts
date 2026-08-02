@@ -1,3 +1,6 @@
 export interface GithubUser {
-  // TODO: Add properties (e.g., login, name, avatarUrl)
+  login: string;
+  name?: string;
+  avatarUrl?: string;
+  bio?: string;
 }

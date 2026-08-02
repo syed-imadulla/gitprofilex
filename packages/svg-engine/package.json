@@ -6,7 +6,12 @@
   "scripts": {
     "build": "tsc",
     "lint": "eslint src/**/*.ts",
-    "test": "vitest run"
+    "test": "vitest run tests/unit",
+    "benchmark": "vitest bench tests/benchmark"
+  },
+  "dependencies": {
+    "tsyringe": "^4.8.0",
+    "@gitprofilex/shared": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.4.0",

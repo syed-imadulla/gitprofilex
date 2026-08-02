@@ -1,0 +1,28 @@
+openapi: 3.0.0
+info:
+  title: GitProfileX API
+  version: 1.0.0
+  description: High-performance SVG generation for GitHub profiles.
+servers:
+  - url: /api/v1
+paths:
+  /stats:
+    get:
+      summary: Generate GitHub Stats Card
+      parameters:
+        - in: query
+          name: username
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: show_icons
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: SVG Image
+          content:
+            image/svg+xml:
+              schema:
+                type: string

@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "apps/api/dist/app.js", "use": "@vercel/node" },
+    { "src": "apps/playground/package.json", "use": "@vercel/static-build" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/apps/api/dist/app.js" },
+    { "src": "/health", "dest": "/apps/api/dist/app.js" },
+    { "src": "/(.*)", "dest": "/apps/playground/dist/$1" }
+  ]
+}

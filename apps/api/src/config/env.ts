@@ -1,10 +1,9 @@
 import { z } from 'zod';
 
 const envSchema = z.object({
-  PORT: z.string().optional(),
+  PORT: z.string().optional().default('3000'),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
-  // TODO: Add other env variables
+  GITHUB_TOKENS: z.string().optional(),
 });
 
-// TODO: Parse and export env
-export const env = { PORT: 3000 };
+export const env = envSchema.parse(process.env);

@@ -16,7 +16,9 @@ jobs:
         with:
           node-version: 20
       - name: Install pnpm
-        run: npm install -g pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 8
       - name: Install dependencies
         run: pnpm install
       - name: Lint
@@ -25,3 +27,8 @@ jobs:
         run: pnpm build
       - name: Test
         run: pnpm test
+      
+      - name: Install Playwright Browsers
+        run: pnpm --filter e2e exec playwright install --with-deps chromium
+      - name: Run Visual Tests
+        run: pnpm --filter e2e exec playwright test
