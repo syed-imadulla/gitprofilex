@@ -19,7 +19,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npx pnpm --filter @gitprofilex/api start',
+    command: 'pnpm --filter @gitprofilex/api start',
     url: 'http://localhost:4000/health',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,

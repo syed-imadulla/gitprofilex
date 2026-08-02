@@ -20,7 +20,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'npx pnpm --filter @gitprofilex/api start',
+      command: 'pnpm --filter @gitprofilex/api start',
       url: 'http://localhost:4000/health',
       reuseExistingServer: !process.env.CI,
       timeout: 120 * 1000,
@@ -30,7 +30,7 @@ export default defineConfig({
       }
     },
     {
-      command: 'npx pnpm --filter playground dev --port 4173 --strictPort',
+      command: 'pnpm --filter playground dev --port 4173 --strictPort',
       url: 'http://localhost:4173',
       reuseExistingServer: !process.env.CI,
       timeout: 120 * 1000,
