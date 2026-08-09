@@ -20,11 +20,11 @@ const mockData = {
 
 test.describe('Category 1: Pure Renderer Tests', () => {
   test('default stats card renders correctly', async ({ page }) => {
-    const card = new StatsCard({
-      name: 'torvalds',
-      ...mockData,
-      theme: ThemeResolver.resolve('default')
-    });
+    const card = new StatsCard(
+      { name: 'torvalds', ...mockData },
+      { width: 495, height: 195 },
+      ThemeResolver.resolve('default')
+    );
     
     const svgString = renderCard(card);
     await page.setContent(svgString);
@@ -36,11 +36,11 @@ test.describe('Category 1: Pure Renderer Tests', () => {
   });
 
   test('dracula theme stats card renders correctly', async ({ page }) => {
-    const card = new StatsCard({
-      name: 'torvalds',
-      ...mockData,
-      theme: ThemeResolver.resolve('dracula')
-    });
+    const card = new StatsCard(
+      { name: 'torvalds', ...mockData },
+      { width: 495, height: 195 },
+      ThemeResolver.resolve('dracula')
+    );
     
     const svgString = renderCard(card);
     await page.setContent(svgString);
@@ -51,12 +51,12 @@ test.describe('Category 1: Pure Renderer Tests', () => {
   });
   
   test('stats card without icons renders correctly', async ({ page }) => {
-    const card = new StatsCard({
-      name: 'torvalds',
-      ...mockData,
-      hideIcons: true,
-      theme: ThemeResolver.resolve('default')
-    });
+    const card = new StatsCard(
+      { name: 'torvalds', ...mockData },
+      { width: 495, height: 195 },
+      ThemeResolver.resolve('default'),
+      { showIcons: false }
+    );
     
     const svgString = renderCard(card);
     await page.setContent(svgString);
@@ -67,12 +67,11 @@ test.describe('Category 1: Pure Renderer Tests', () => {
   });
   
   test('localized stats card (zh-CN) renders correctly', async ({ page }) => {
-    const card = new StatsCard({
-      name: 'torvalds',
-      ...mockData,
-      locale: 'zh-CN',
-      theme: ThemeResolver.resolve('default')
-    });
+    const card = new StatsCard(
+      { name: 'torvalds', ...mockData } as any,
+      { width: 495, height: 195 },
+      ThemeResolver.resolve('default')
+    );
     
     const svgString = renderCard(card);
     await page.setContent(svgString);
@@ -83,12 +82,11 @@ test.describe('Category 1: Pure Renderer Tests', () => {
   });
   
   test('custom height stats card renders correctly', async ({ page }) => {
-    const card = new StatsCard({
-      name: 'torvalds',
-      ...mockData,
-      height: 300,
-      theme: ThemeResolver.resolve('default')
-    });
+    const card = new StatsCard(
+      { name: 'torvalds', ...mockData },
+      { width: 495, height: 300 },
+      ThemeResolver.resolve('default')
+    );
     
     const svgString = renderCard(card);
     await page.setContent(svgString);
