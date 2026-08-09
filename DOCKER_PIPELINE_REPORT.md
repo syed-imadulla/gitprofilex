@@ -7,7 +7,7 @@ The GitHub Actions `docker.yml` workflow failed during `pnpm install --frozen-lo
    Node 20 Alpine containers execute `corepack enable` in the `Dockerfile`. Because the root `package.json` lacked a `packageManager` declaration, `corepack` could not reliably select the intended `pnpm` version. In an interactive environment, `corepack` prompts the user for confirmation to use a fallback package manager. However, inside a CI pipeline (non-interactive), this prompt automatically aborts, throwing `exit code: 1`.
 
 2. **Missing `setup-buildx-action`:**
-   The `Dockerfile` relies on modern BuildKit features like caching (`RUN --mount=type=cache`). The `docker/build-push-action@v5` strongly expects the `docker-container` driver to be initialized for full caching support, which requires running `docker/setup-buildx-action` beforehand. Without it, the cache is either ignored or fails on unsupported runners.
+   The `Dockerfile` relies on modern BuildKit features like caching (`RUN --mount=type=cache`). The `docker/build-push-action@v5` strongly expects the `docker-container` driver to be initialized for full caching support, which requires running `docker/setup-buildx-action` beforehand. Without it, the cache is either ignored or fails on unsupported runners.....
 
 ## Files Modified
 - `package.json`
