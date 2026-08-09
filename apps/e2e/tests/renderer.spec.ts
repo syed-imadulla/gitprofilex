@@ -1,7 +1,13 @@
 import { test, expect } from '@playwright/test';
 import { StatsCard } from '@gitprofilex/card-stats';
-import { XmlWriter } from '@gitprofilex/svg-engine';
+import { SvgSerializer, Constraints, RenderContext, HeuristicFontMetrics } from '@gitprofilex/svg-engine';
 import { ThemeResolver } from '@gitprofilex/theme-engine';
+
+function renderCard(card: StatsCard): string {
+  const serializer = new SvgSerializer();
+  const context: RenderContext = { theme: {}, fontMetrics: new HeuristicFontMetrics() };
+  return serializer.serialize(card.build(), new Constraints(), context);
+}
 
 const mockData = {
   totalStars: 5000,
@@ -20,7 +26,7 @@ test.describe('Category 1: Pure Renderer Tests', () => {
       theme: ThemeResolver.resolve('default')
     });
     
-    const svgString = new XmlWriter().write(card.build());
+    const svgString = renderCard(card);
     await page.setContent(svgString);
     
     // Check pixel-perfect visual output without HTTP
@@ -36,7 +42,7 @@ test.describe('Category 1: Pure Renderer Tests', () => {
       theme: ThemeResolver.resolve('dracula')
     });
     
-    const svgString = new XmlWriter().write(card.build());
+    const svgString = renderCard(card);
     await page.setContent(svgString);
     
     const svg = page.locator('svg');
@@ -52,7 +58,7 @@ test.describe('Category 1: Pure Renderer Tests', () => {
       theme: ThemeResolver.resolve('default')
     });
     
-    const svgString = new XmlWriter().write(card.build());
+    const svgString = renderCard(card);
     await page.setContent(svgString);
     
     const svg = page.locator('svg');
@@ -68,7 +74,7 @@ test.describe('Category 1: Pure Renderer Tests', () => {
       theme: ThemeResolver.resolve('default')
     });
     
-    const svgString = new XmlWriter().write(card.build());
+    const svgString = renderCard(card);
     await page.setContent(svgString);
     
     const svg = page.locator('svg');
@@ -84,7 +90,7 @@ test.describe('Category 1: Pure Renderer Tests', () => {
       theme: ThemeResolver.resolve('default')
     });
     
-    const svgString = new XmlWriter().write(card.build());
+    const svgString = renderCard(card);
     await page.setContent(svgString);
     
     const svg = page.locator('svg');
